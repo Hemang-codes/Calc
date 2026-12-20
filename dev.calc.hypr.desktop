@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Calc
+GenericName=Calculator
+Comment=Arch + Hyprland calculator
+Exec=sh -c 'exec python3 "$HOME/.local/share/calc-hypr/app.py"'
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;GTK;
+StartupWMClass=dev.calc.hypr
+StartupNotify=true
