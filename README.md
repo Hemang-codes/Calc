@@ -7,7 +7,7 @@ header bar overrides it and the choice is remembered.
 
 ## Preview
 
-![Calc Light and Dark Mode Preview](assets/preview.png)
+![Calc Light and Dark Mode Preview](screenshot.png)
 
 ## Requirements
 
