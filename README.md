@@ -5,6 +5,10 @@ LibAdwaita. Styling lives in `calc/style.css` (light and dark palettes, LCD-styl
 display). The theme follows the system by default; the sun/moon button in the
 header bar overrides it and the choice is remembered.
 
+## Preview
+
+![Calc Light and Dark Mode Preview](assets/preview.png)
+
 ## Requirements
 
 ```
