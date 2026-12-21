@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-import os
+"""Entry point: ``python app.py``."""
+
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from calc.ui import CalcApplication
 
-from ui import CalcApp
+
+def main() -> int:
+    return CalcApplication().run(sys.argv)
+
 
 if __name__ == "__main__":
-    sys.exit(CalcApp().run(sys.argv))
+    sys.exit(main())

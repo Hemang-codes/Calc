@@ -1,0 +1,145 @@
+/* Calc styling, loaded by calc/ui.py.
+ *
+ * ui.py puts a `light` or `dark` class on the window (it follows
+ * Adw.StyleManager). In both themes the chrome is dark navy/charcoal, as in
+ * the reference design; "light" means cream LCD + slate-blue keys.
+ * Backgrounds are solid so nothing shows through under Hyprland.
+ */
+
+/* ---- window + header ------------------------------------------------------ */
+
+window.calc-window.light {
+  background-color: #1a2230;
+  color: #e8ebf0;
+}
+window.calc-window.dark {
+  background-color: #14171c;
+  color: #e8eaed;
+}
+
+window.calc-window headerbar {
+  min-height: 34px;
+  padding: 0 4px 0 10px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  color: #e8ebf0;
+}
+
+/* Adwaita would colour header icons for the *Adwaita* theme (dark on forced
+ * light); keep them readable on our always-dark chrome. */
+window.calc-window headerbar button,
+window.calc-window headerbar menubutton > button {
+  color: #e8ebf0;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0 4px;
+  border-radius: 4px;
+  box-shadow: none;
+  background-image: none;
+}
+window.calc-window headerbar button:hover  { background-color: rgba(255, 255, 255, 0.10); }
+window.calc-window headerbar button:active { background-color: rgba(255, 255, 255, 0.18); }
+
+/* Window controls: flat square glyph buttons like the reference, not the
+ * round Adwaita ones. */
+window.calc-window headerbar windowcontrols > button {
+  min-width: 28px;
+  min-height: 24px;
+  margin: 0 1px;
+  padding: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  color: #e8ebf0;
+}
+window.calc-window headerbar windowcontrols > button:hover  { background-color: rgba(255, 255, 255, 0.12); }
+window.calc-window headerbar windowcontrols > button:active { background-color: rgba(255, 255, 255, 0.20); }
+window.calc-window headerbar windowcontrols > button.close:hover { background-color: #c4574d; }
+
+.calc-title {
+  font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ---- LCD display (compact) -------------------------------------------------- */
+
+.lcd {
+  min-height: 100px;
+  padding: 8px 14px 6px 14px;
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.lcd-text {
+  font-family: "DotGothic16", "DejaVu Sans Mono", monospace;
+}
+.lcd-expression { font-size: 17px; }
+.lcd-result     { font-size: 50px; }
+
+window.calc-window.light .lcd {
+  background-color: #f0ecde;
+  border-color: #0f1520;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+window.calc-window.light .lcd-expression { color: #2a2d33; }
+window.calc-window.light .lcd-result     { color: #15181d; }
+
+window.calc-window.dark .lcd {
+  background-color: #0b0d10;
+  border-color: #2a3036;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+window.calc-window.dark .lcd-expression { color: #6f757b; }
+window.calc-window.dark .lcd-result     { color: #f2efe8; }
+
+/* ---- keys --------------------------------------------------------------------- */
+
+button.calc-key {
+  font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  min-height: 0;
+  padding: 0;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: none;
+  background-image: none;
+}
+button.calc-key:hover  { filter: brightness(1.12); }
+button.calc-key:active { filter: brightness(0.86); }
+
+/* Light: slate-blue keys, rust AC, olive operators, amber equals */
+window.calc-window.light button.calc-digit {
+  background-color: #3e5c7d; border-color: #2f4863; color: #eef1f5;
+}
+window.calc-window.light button.calc-clear {
+  background-color: #c4574d; border-color: #9c4239; color: #f7efe6;
+}
+window.calc-window.light button.calc-op {
+  background-color: #3e5a46; border-color: #2f4636; color: #eef1ea;
+}
+window.calc-window.light button.calc-equals {
+  background-color: #e0984c; border-color: #b97a38; color: #1d1409;
+}
+
+/* Dark: dark slate keys, amber AC and equals, dark olive operators */
+window.calc-window.dark button.calc-digit {
+  background-color: #1c2128; border-color: #2d343c; color: #e8eaed;
+}
+window.calc-window.dark button.calc-clear {
+  background-color: #e8a46a; border-color: #c4854f; color: #1c1409;
+}
+window.calc-window.dark button.calc-op {
+  background-color: #283a2d; border-color: #34493a; color: #e6eae4;
+}
+window.calc-window.dark button.calc-equals {
+  background-color: #e8a46a; border-color: #c4854f; color: #1c1409;
+}
